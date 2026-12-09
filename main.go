@@ -1,6 +1,8 @@
 package main
 
+import simpleconnection "postgres/feature_postgres/simple_connection"
+
 func main() {
-	хуйня
-	1
+	simpleconnection.CheckConnecton()
+
 }
