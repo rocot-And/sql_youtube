@@ -2,7 +2,6 @@ package simple_sql
 
 import (
 	"context"
-	"time"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -10,10 +9,7 @@ import (
 func InsertRow(
 	ctx context.Context,
 	conn *pgx.Conn,
-	title string,
-	description string,
-	completed bool,
-	created_at time.Time,
+	task TaskModel,
 ) error {
 
 	// ниже ручной ввод для БД через запрос
@@ -28,7 +24,14 @@ func InsertRow(
 	VALUES ($1, $2, $3, $4
 	);
 	`
-	_, err := conn.Exec(ctx, sqlQuery, title, description, completed, created_at)
+	_, err := conn.Exec(
+		ctx,
+		sqlQuery,
+		task.Title,
+		task.Description,
+		task.Completed,
+		task.Created_at,
+	)
 
 	return err
 
