@@ -2,6 +2,7 @@ package simple_sql
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -38,18 +39,17 @@ ORDER BY id ASC
 		}
 
 		tasks = append(tasks, task)
-		// printTask(task)
 
 	}
 	return tasks, nil
 }
 
-// func printTask(task TaskModel) {
-// 	fmt.Println("---------------------------------------------------------------------------")
-// 	fmt.Println("id:", task.ID)
-// 	fmt.Println("title:", task.Title)
-// 	fmt.Println("description:", task.Description)
-// 	fmt.Println("completed:", task.Completed)
-// 	fmt.Println("created_at:", task.Created_at)
-// 	fmt.Println("completed_at:", task.Completed_at)
-// }
+func printTask(task TaskModel) {
+	fmt.Println("---------------------------------------------------------------------------")
+	fmt.Println("id:", task.ID)
+	fmt.Println("title:", task.Title)
+	fmt.Println("description:", task.Description)
+	fmt.Println("completed:", task.Completed)
+	fmt.Println("created_at:", task.Created_at)
+	fmt.Println("completed_at:", task.Completed_at)
+}
