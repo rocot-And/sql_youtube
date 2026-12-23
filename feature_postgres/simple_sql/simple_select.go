@@ -7,8 +7,7 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-func SelectRows(
-	ctx context.Context, conn *pgx.Conn) ([]TaskModel, error) {
+func SelectRows(ctx context.Context, conn *pgx.Conn) ([]TaskModel, error) {
 	sqlQuery := `
 	SELECT id, title, description, completed, created_at, completed_at
 FROM tasks

@@ -20,15 +20,17 @@ func main() {
 		panic(err)
 	}
 
-	// if err := simple_sql.InsertRow(
-	// 	ctx,
-	// 	conn,
-	// 	"Обед6",
-	// 	"Покушац надо",
-	// 	false,
-	// 	time.Now(),
-	// ); err != nil {
-	// 	panic(err)
+	// for i := 9; i <= 15; i++ {
+	// 	task := simple_sql.TaskModel{
+	// 		Title:       fmt.Sprintf("Обед%d", i),
+	// 		Description: fmt.Sprintf("Покушац надо_ %d", i),
+	// 		Completed:   false,
+	// 		Created_at:  time.Now(),
+	// 	}
+	// 	if err := simple_sql.InsertRow(ctx, conn, task); err != nil {
+	// 		panic(err)
+	// 	}
+
 	// }
 
 	// if err := simple_sql.UpdateRow(ctx, conn); err != nil {
@@ -53,7 +55,7 @@ func main() {
 
 	for _, task := range tasks {
 		if task.ID == 3 {
-			task.Title = "Собака > Кошка"
+			task.Title = "Собака2 > Кошка"
 			task.Description = "После Бобика покормить Мурзика"
 			task.Completed = false
 			now := time.Now()
