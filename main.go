@@ -5,10 +5,17 @@ import (
 	"fmt"
 	simpleconnection "postgres/feature_postgres/simple_connection"
 	"postgres/feature_postgres/simple_sql"
-	"time"
 )
 
 func main() {
+
+	// val := os.Getenv("phone_number")
+	// if val != "" {
+	// 	fmt.Println("val:", val)
+	// } else {
+	// 	fmt.Println("Переменная val не задана!")
+	// }
+
 	ctx := context.Background()
 
 	conn, err := simpleconnection.CreateConnection(ctx)
@@ -48,24 +55,24 @@ func main() {
 
 	// fmt.Println(tasks)
 
-	tasks, err := simple_sql.SelectRows(ctx, conn)
-	if err != nil {
-		panic(err)
-	}
+	// tasks, err := simple_sql.SelectRows(ctx, conn)
+	// if err != nil {
+	// 	panic(err)
+	// }
 
-	for _, task := range tasks {
-		if task.ID == 3 {
-			task.Title = "Собака2 > Кошка"
-			task.Description = "После Бобика покормить Мурзика"
-			task.Completed = false
-			now := time.Now()
-			task.Completed_at = &now
-			if err := simple_sql.UpdateTask(ctx, conn, task); err != nil {
-				panic(err)
-			}
-			break
-		}
-	}
+	// for _, task := range tasks {
+	// 	if task.ID == 3 {
+	// 		task.Title = "Собака2 > Кошка"
+	// 		task.Description = "После Бобика покормить Мурзика"
+	// 		task.Completed = false
+	// 		now := time.Now()
+	// 		task.Completed_at = &now
+	// 		if err := simple_sql.UpdateTask(ctx, conn, task); err != nil {
+	// 			panic(err)
+	// 		}
+	// 		break
+	// 	}
+	// }
 
 	fmt.Println("succeed!")
 }
